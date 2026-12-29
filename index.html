@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beauty by Passion | Madurai Bridal Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #fff8f6;
+    --blush: #fff1ec;
+    --ivory: #fffbf9;
+    --white: #ffffff;
+    --maroon: #8e4556;
+    --maroon-dark: #5e2a36;
+    --gold: #775a19;
+    --gold-soft: #f7ebd7;
+    --ink: #241915;
+    --body: #534345;
+    --line: #d8c1c4;
+    --rose-tint: #f9eae4;
+    --shadow: 0 1px 2px rgba(0,0,0,0.05);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--body);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; }
+  h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; color: var(--ink); }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+  .eyebrow { font-size: 14px; font-weight: 500; letter-spacing: 0.2px; color: var(--maroon); }
+  .section-title { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.25px; color: var(--ink); }
+  .section-lead { font-size: 15px; line-height: 24px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 32px; border-radius: 9999px; border: 1px solid transparent;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.2px; cursor: pointer;
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .btn-primary { background: var(--maroon); color: #fff; box-shadow: 0 1px 1px rgba(0,0,0,0.05); }
+  .btn-primary:hover { background: var(--maroon-dark); }
+  .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-outline { background: #fff; color: var(--maroon); border-color: rgba(142,69,86,0.4); }
+  .btn-outline:hover { background: var(--blush); }
+  .btn-soft { background: var(--blush); color: var(--maroon); border-color: rgba(142,69,86,0.3); padding: 9px 25px; }
+  .btn-soft:hover { background: #fbe0d8; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,251,249,0.95); backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(216,193,196,0.6);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; max-width: 1280px; margin: 0 auto; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 50%; background: #f5dddf;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-text strong { display: block; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 20px; color: var(--ink); line-height: 20px; }
+  .brand-text span { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.4px; color: var(--gold); line-height: 14px; }
+  .nav { display: flex; gap: 24px; align-items: center; }
+  .nav a { font-size: 14px; font-weight: 500; letter-spacing: 0.2px; color: var(--ink); }
+  .nav a:hover { color: var(--maroon); }
+  .header-cta { background: var(--maroon); color: #fff; padding: 8px 24px; border-radius: 9999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .menu-toggle { display: none; background: none; border: 0; cursor: pointer; color: var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 680px; display: flex; align-items: center; overflow: hidden;
+    background: linear-gradient(90deg, #fff1ec 0%, #f5dddf 55%, #f9eae4 100%);
+  }
+  .hero-photo {
+    position: absolute; inset: 0 0 0 45%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), transparent 55%),
+      linear-gradient(160deg, #e9c3bd 0%, #c98c8c 45%, #8e4556 100%);
+  }
+  .hero-fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, #fffbf9 0%, rgba(255,251,249,0.85) 40%, rgba(255,251,249,0) 75%);
+  }
+  .hero-content { position: relative; max-width: 1280px; margin: 0 auto; padding: 80px 24px; width: 100%; }
+  .hero-text { max-width: 576px; display: flex; flex-direction: column; gap: 24px; }
+  .hero h1 { font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -0.5px; }
+  .hero-quote { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 18px; color: var(--gold); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+
+  /* ---------- About ---------- */
+  .about { background: var(--cream); padding: 80px 0; }
+  .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: center; }
+  .about-text { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .about-text p { font-size: 16px; line-height: 26px; }
+  .about-copy { display: flex; flex-direction: column; gap: 16px; }
+  .about-points {
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: center;
+    border-top: 1px solid rgba(216,193,196,0.5); padding-top: 20px;
+  }
+  .about-points span { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+  .about-photo {
+    grid-column: 1 / span 6; grid-row: 1; height: 440px; border-radius: var(--radius-lg);
+    border: 1px solid rgba(216,193,196,0.6); overflow: hidden; box-shadow: var(--shadow);
+    background: linear-gradient(135deg, #f5dddf 0%, #e9c3bd 50%, #d9a9a2 100%);
+  }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--blush); padding: 80px 0; }
+  .services-head { display: flex; flex-direction: column; gap: 8px; max-width: 672px; margin-bottom: 32px; }
+  .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .service-card {
+    background: #fff; border: 1px solid rgba(216,193,196,0.6); border-radius: var(--radius-lg);
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .service-img { height: 240px; }
+  .service-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .service-body h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .service-body p { font-size: 15px; line-height: 24px; flex: 1; }
+  .service-body .btn { align-self: flex-start; padding: 9px 25px; }
+  .img-makeup { background: linear-gradient(135deg, #e8b9a6, #8e4556); }
+  .img-hair { background: linear-gradient(135deg, #d9a77d, #5e2a36); }
+  .img-saree { background: linear-gradient(135deg, #f0c9a0, #b5503d); }
+  .img-pleat { background: linear-gradient(135deg, #e3b880, #2f4b8f); }
+  .img-mehendi { background: linear-gradient(135deg, #d8a46a, #7a3b1d); }
+  .img-flower { background: linear-gradient(135deg, #e9d2c8, #a9807a); }
+
+  /* ---------- Achievements ---------- */
+  .achievements { background: var(--gold-soft); border-top: 1px solid rgba(212,176,106,0.3); border-bottom: 1px solid rgba(212,176,106,0.3); padding: 81px 0; }
+  .ach-head { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; margin: 0 auto 32px; max-width: 672px; }
+  .ach-head p { font-size: 16px; line-height: 26px; text-align: center; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+  .stat {
+    background: rgba(255,255,255,0.9); border: 1px solid rgba(212,176,106,0.4);
+    border-radius: var(--radius-lg); padding: 25px; text-align: center; display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat strong { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 40px; line-height: 48px; color: var(--maroon); letter-spacing: -0.25px; }
+  .stat span { font-size: 14px; font-weight: 500; letter-spacing: 0.2px; color: var(--body); }
+
+  /* ---------- Enquiry Form ---------- */
+  .enquiry {
+    position: relative; padding: 80px 0; overflow: hidden;
+    background: linear-gradient(135deg, #f9eae4 0%, #fff1ec 50%, #f5dddf 100%);
+  }
+  .enquiry::before {
+    content: ""; position: absolute; inset: 0;
+    background: rgba(255,251,249,0.85);
+  }
+  .enquiry-card {
+    position: relative; max-width: 848px; margin: 0 auto;
+    background: rgba(255,255,255,0.97); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 33px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 24px;
+  }
+  .enquiry-head { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; max-width: 672px; margin: 0 auto; }
+  .enquiry-head p { font-size: 15px; line-height: 24px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; font-weight: 500; letter-spacing: 0.3px; color: var(--ink); }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 10px 17px; font-size: 15px; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .field input::placeholder { color: rgba(83,67,69,0.7); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(142,69,86,0.12); }
+  .field.full { grid-column: 1 / -1; }
+  .form-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 4px; }
+  .form-status { font-size: 14px; font-weight: 500; text-align: center; min-height: 20px; }
+  .form-status.ok { color: #1b6d24; }
+  .form-status.err { color: #b91d20; }
+
+  /* ---------- Booking ---------- */
+  .booking { background: var(--cream); padding: 80px 0; }
+  .booking-head { display: flex; flex-direction: column; gap: 8px; max-width: 672px; margin-bottom: 32px; }
+  .booking-head p { font-size: 15px; line-height: 24px; }
+  .booking-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: start; }
+  .calendar-card {
+    grid-column: 1 / span 7; background: #fff; border: 1px solid rgba(216,193,196,0.7);
+    border-radius: var(--radius-lg); padding: 25px; box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .cal-top { display: flex; align-items: center; justify-content: space-between; }
+  .cal-top h3 { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .cal-nav { display: flex; gap: 8px; }
+  .cal-nav button {
+    width: 36px; height: 36px; border-radius: 9999px; border: 1px solid var(--line); background: var(--blush);
+    color: var(--maroon); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 9px; border-bottom: 1px solid rgba(216,193,196,0.5); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.3px; color: var(--body); }
+  .legend i { width: 12px; height: 12px; border-radius: 9999px; display: inline-block; }
+  .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
+  .cal-weekdays div { text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 0.3px; color: var(--body); padding: 4px 0; }
+  .day {
+    height: 34px; border-radius: 12px; border: 1px solid transparent; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.3px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: none;
+  }
+  .day.empty { visibility: hidden; }
+  .day.available { background: #dcf7dc; border-color: rgba(27,109,36,0.4); color: #003909; }
+  .day.reserved { background: #ffede3; border-color: rgba(144,77,0,0.4); color: #4d2600; }
+  .day.booked { background: #ffdad6; border-color: rgba(185,29,32,0.3); color: #690007; opacity: .75; cursor: not-allowed; }
+  .day:not(.booked):not(.empty):hover { transform: translateY(-1px); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .day.selected { outline: 2px solid var(--maroon); outline-offset: 1px; }
+  .cal-note {
+    background: var(--blush); border: 1px solid rgba(216,193,196,0.5); border-radius: var(--radius-sm);
+    padding: 17px; font-size: 13px; line-height: 20px;
+  }
+  .cal-note strong { font-weight: 600; color: var(--body); }
+  .booking-side { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .booking-form {
+    background: var(--blush); border: 1px solid rgba(216,193,196,0.7); border-radius: var(--radius-lg);
+    padding: 25px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .booking-form h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .date-pick {
+    background: #fff; border: 1px solid rgba(216,193,196,0.6); border-radius: var(--radius-sm);
+    padding: 17px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .date-pick span:first-child { font-size: 12px; font-weight: 500; letter-spacing: 0.3px; color: var(--body); }
+  .date-pick span:last-child { font-size: 14px; font-weight: 500; color: var(--maroon); text-align: right; }
+  .booking-steps { background: #fff; border: 1px solid rgba(216,193,196,0.6); border-radius: var(--radius-lg); padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .booking-steps h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .booking-steps ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 24px; color: var(--body); }
+  .booking-steps li::marker { color: var(--maroon); font-weight: 600; }
+
+  /* ---------- Gallery ---------- */
+  .gallery { background: var(--blush); padding: 80px 0; }
+  .gallery-head { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; max-width: 672px; margin: 0 auto 32px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 32px; }
+  .filter-btn {
+    background: #fff; border: 1px solid rgba(142,69,86,0.3); color: var(--maroon);
+    padding: 6px 17px; border-radius: 9999px; font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+  .tile {
+    background: #fff; border: 1px solid rgba(216,193,196,0.6); border-radius: var(--radius-md);
+    overflow: hidden; cursor: pointer; text-align: left; padding: 0; box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .tile:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .tile-img { height: 220px; }
+  .tile-info { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .tile-info small { font-size: 12px; font-weight: 500; letter-spacing: 0.3px; color: var(--maroon); }
+  .tile-info strong { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 16px; color: var(--ink); }
+  .tile.hidden { display: none; }
+  .g1 { background: linear-gradient(135deg, #f0c3b1, #a4555f); }
+  .g2 { background: linear-gradient(135deg, #f5e1d6, #c9a090); }
+  .g3 { background: linear-gradient(135deg, #e8c6a0, #6e2a3a); }
+  .g4 { background: linear-gradient(135deg, #d8a77a, #4a2a1e); }
+  .g5 { background: linear-gradient(135deg, #f0a882, #9b3f2e); }
+  .g6 { background: linear-gradient(135deg, #d59a66, #6b3418); }
+  .g7 { background: linear-gradient(135deg, #e8d3c8, #9c7b72); }
+  .g8 { background: linear-gradient(135deg, #f2cfb6, #8a4b52); }
+
+  /* ---------- Reviews ---------- */
+  .reviews { background: var(--cream); padding: 80px 0; }
+  .reviews-head { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; max-width: 672px; margin: 0 auto 32px; }
+  .reviews-head p { font-size: 15px; line-height: 24px; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .review {
+    background: #fff; border: 1px solid rgba(216,193,196,0.6); border-radius: var(--radius-lg);
+    padding: 25px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow);
+  }
+  .stars { color: #d4a24c; font-size: 18px; letter-spacing: 3px; }
+  .review blockquote { font-size: 15px; line-height: 24px; color: var(--body); flex: 1; }
+  .review-author strong { display: block; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 18px; color: var(--ink); }
+  .review-author span { font-size: 14px; color: var(--maroon); }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--blush); padding: 80px 0; }
+  .faq-wrap { max-width: 896px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 32px; }
+  .faq-head { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .faq-list { display: flex; flex-direction: column; gap: 16px; }
+  .faq-item {
+    background: #fff; border: 1px solid rgba(216,193,196,0.7); border-radius: var(--radius-md); overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; background: none; border: 0; cursor: pointer; text-align: left;
+    padding: 25px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    font-weight: 500; font-size: 18px; line-height: 26px; color: var(--ink);
+  }
+  .faq-q svg { flex-shrink: 0; transition: transform .25s; color: var(--maroon); }
+  .faq-item.open .faq-q svg { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0 25px 25px; font-size: 15px; line-height: 24px; color: var(--body); }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: var(--maroon-dark); color: #f5dddf; padding: 48px 0 24px; }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+  .footer-grid h2, .footer-grid h3 { color: #fff; font-family: 'Playfair Display', serif; font-weight: 600; }
+  .footer-grid h2 { font-size: 32px; line-height: 32px; margin-bottom: 16px; }
+  .footer-grid h3 { font-size: 20px; line-height: 28px; margin-bottom: 16px; }
+  .footer-grid p { font-size: 15px; line-height: 24px; }
+  .socials { display: flex; gap: 16px; margin-top: 16px; }
+  .socials a {
+    width: 40px; height: 40px; border-radius: 9999px; background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .socials a:hover { background: rgba(255,255,255,0.2); }
+  .footer-links { display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 15px; line-height: 24px; color: #f5dddf; }
+  .footer-links a:hover { color: #fff; }
+  .contact-list { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 24px; }
+  .footer-bottom {
+    margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15);
+    text-align: center; font-size: 13px; color: rgba(245,221,223,0.8);
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .whatsapp-float {
+    position: fixed; right: 24px; bottom: 24px; z-index: 60;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #25d366; color: #fff; padding: 9px 17px; border-radius: 9999px;
+    font-size: 14px; font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .whatsapp-float:hover { background: #1ebe5a; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .nav { gap: 16px; }
+    .nav a { font-size: 13px; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 960px) {
+    .nav, .header-cta { display: none; }
+    .menu-toggle { display: block; }
+    .nav.open {
+      display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--ivory); padding: 16px 24px; border-bottom: 1px solid var(--line); gap: 16px;
+    }
+    .hero h1 { font-size: 44px; line-height: 52px; }
+    .hero-photo { inset: 0; opacity: 0.35; }
+    .about-text, .about-photo, .calendar-card, .booking-side { grid-column: 1 / -1; }
+    .about-photo { grid-row: auto; height: 340px; }
+    .service-grid, .review-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .booking-side { grid-column: 1 / -1; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .container, .header-inner, .faq-wrap { padding-left: 16px; padding-right: 16px; }
+    .section, .about, .services, .gallery, .reviews, .faq, .booking, .enquiry { padding: 56px 0; }
+    .hero { min-height: auto; }
+    .hero-content { padding: 56px 16px; }
+    .hero h1 { font-size: 36px; line-height: 44px; }
+    .section-title { font-size: 30px; line-height: 38px; }
+    .service-grid, .review-grid, .gallery-grid, .stats, .form-grid { grid-template-columns: 1fr; }
+    .enquiry-card { padding: 22px; }
+    .field.full { grid-column: auto; }
+    .hero-ctas .btn { width: 100%; }
+    .calendar-card { padding: 16px; }
+    .day { height: 30px; font-size: 11px; }
+    .whatsapp-float span { display: none; }
+    .whatsapp-float { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <div class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e4556" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-3-7-7 0-2 1-4 3-5 1 2 2 3 4 3s3-1 4-3c2 1 3 3 3 5 0 4-3 7-7 7z"/><path d="M12 3v7"/></svg>
+      </div>
+      <div class="brand-text">
+        <strong>Beauty by Passion</strong>
+        <span>Madurai Bridal Studio</span>
+      </div>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Booking</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#booking" class="header-cta">Book Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-photo" role="img" aria-label="Radiant South Indian bride in a Kanjeevaram silk saree with traditional temple jewellery and fresh jasmine flowers"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="eyebrow">Madurai, Tamil Nadu • Bridal &amp; Occasion Beauty</p>
+      <h1 class="serif">Every Bride Deserves<br />to Feel Beautiful!</h1>
+      <p>Your special moments deserve a beautiful touch. From flawless makeup and elegant hairstyles to perfect saree draping and traditional mehendi, we're here to make you look and feel your absolute best on every occasion.</p>
+      <p class="hero-quote">"Making your special moments more beautiful, one look at a time."</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-primary">Book Your Appointment</a>
+        <a href="#services" class="btn btn-outline">Explore Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo" role="img" aria-label="Makeup artist working warmly with a South Indian bride in the studio"></div>
+      <div class="about-text">
+        <div class="about-copy">
+          <p class="eyebrow" style="color:var(--gold)">About Beauty by Passion</p>
+          <h2 class="section-title">A Little Beauty, A<br />Lot of Happiness!</h2>
+          <p>We believe every woman has her own beauty and style. Our goal is to bring out the best in you with makeup and styling that makes you feel confident and comfortable.</p>
+          <p>Whether it's your wedding day, engagement, reception, or a family celebration, we take care of every little detail to give you the look you've always dreamed of.</p>
+          <p>From the first brush stroke to the final flower in your hairstyle, we put love and care into everything we do.</p>
+        </div>
+        <div class="about-points">
+          <span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e4556" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 2 3.2-.3 1 3 2.7 1.7-1 3 1 3-2.7 1.7-1 3-3.2-.3L12 21l-2.5-2-3.2.3-1-3-2.7-1.7 1-3-1-3 2.7-1.7 1-3 3.2.3z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            Skin-Friendly Luxury Products
+          </span>
+          <span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e4556" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Madurai, Tamil Nadu
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-head">
+      <p class="eyebrow">Our Services</p>
+      <h2 class="section-title">Everything You Need to Look<br />Beautiful, All in One Place.</h2>
+    </div>
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-img img-makeup" role="img" aria-label="South Indian bridal makeup look"></div>
+        <div class="service-body">
+          <h3 class="serif">Makeup</h3>
+          <p>From natural and elegant looks to glamorous bridal makeup, we create a look that suits your face, outfit, and occasion.</p>
+          <a href="#booking" class="btn btn-soft">Enquire Now</a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img img-hair" role="img" aria-label="Traditional South Indian bridal jadai hairstyle with jasmine"></div>
+        <div class="service-body">
+          <h3 class="serif">Hairstyling</h3>
+          <p>Beautiful hairstyles that complete your overall look, whether you love a traditional bun, curls, braids, or a modern style.</p>
+          <a href="#booking" class="btn btn-soft">Enquire Now</a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img img-saree" role="img" aria-label="Neatly draped Kanjeevaram silk saree"></div>
+        <div class="service-body">
+          <h3 class="serif">Saree Draping</h3>
+          <p>A perfectly draped saree makes all the difference. We give attention to every pleat and fold for a neat and elegant finish.</p>
+          <a href="#booking" class="btn btn-soft">Enquire Now</a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img img-pleat" role="img" aria-label="Pre-pleated silk sarees ready for wedding ceremonies"></div>
+        <div class="service-body">
+          <h3 class="serif">Saree Pre-Pleating</h3>
+          <p>Save time on your special day with beautifully prepared saree pleats, ready to wear whenever you need them.</p>
+          <a href="#booking" class="btn btn-soft">Enquire Now</a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img img-mehendi" role="img" aria-label="Intricate bridal mehendi henna on bride hands"></div>
+        <div class="service-body">
+          <h3 class="serif">Mehendi</h3>
+          <p>Add a traditional touch to your celebrations with beautiful mehendi designs, from simple patterns to detailed bridal designs.</p>
+          <a href="#booking" class="btn btn-soft">Enquire Now</a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img img-flower" role="img" aria-label="Fresh jasmine and rose floral veni hair decorations"></div>
+        <div class="service-body">
+          <h3 class="serif">Flower Making</h3>
+          <p>Fresh and beautiful floral decorations to make your hairstyle and traditional look even more special.</p>
+          <a href="#booking" class="btn btn-soft">Enquire Now</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section class="achievements">
+  <div class="container">
+    <div class="ach-head">
+      <h2 class="section-title">A Journey Filled With<br />Beautiful Smiles!</h2>
+      <p>Every makeover is a special memory, and every happy client motivates us to do even better.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>500+</strong><span>Happy Clients</span></div>
+      <div class="stat"><strong>100+</strong><span>Bridal Makeovers</span></div>
+      <div class="stat"><strong>5+</strong><span>Years of Experience</span></div>
+      <div class="stat"><strong>100%</strong><span>Dedication &amp; Care</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD ENQUIRY FORM ============ -->
+<section class="enquiry" id="enquiry">
+  <div class="container" style="position:relative;">
+    <div class="enquiry-card">
+      <div class="enquiry-head">
+        <p class="eyebrow">Personalised Consultation</p>
+        <h2 class="section-title">Let's Get You Ready<br />for Your Special Day!</h2>
+        <p>Planning a wedding or a special occasion? We'd love to be a part of it. Tell us a little about your event, and we'll get in touch to discuss the services and booking details.</p>
+      </div>
+
+      <form id="enquiryForm" autocomplete="on" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="eName">Full Name *</label>
+            <input id="eName" name="name" type="text" placeholder="e.g., Meenakshi Sundaram" required />
+          </div>
+          <div class="field">
+            <label for="ePhone">Mobile Number *</label>
+            <input id="ePhone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div class="field">
+            <label for="eEmail">Email Address *</label>
+            <input id="eEmail" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="eDate">Event Date *</label>
+            <input id="eDate" name="date" type="date" required />
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:24px;">
+          <button type="submit" class="btn btn-primary" id="enquiryBtn">Send My Enquiry</button>
+          <div class="form-status" id="enquiryStatus" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING DATES & AVAILABILITY ============ -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="booking-head">
+      <p class="eyebrow">Appointment Availability</p>
+      <h2 class="section-title">Your Special Day Deserves<br />an Early Booking!</h2>
+      <p>Wedding dates and special occasions can get busy, especially during the wedding season. To make sure we can give you our full attention, we recommend booking your appointment in advance.</p>
+    </div>
+
+    <div class="booking-grid">
+      <!-- Calendar -->
+      <div class="calendar-card">
+        <div class="cal-top">
+          <h3 class="serif" id="calTitle">January 2027</h3>
+          <div class="cal-nav">
+            <button type="button" id="prevMonth" aria-label="Previous month">&#8249;</button>
+            <button type="button" id="nextMonth" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#1b6d24"></i>Available</span>
+          <span><i style="background:#904d00"></i>Reserved (Enquiry Open)</span>
+          <span><i style="background:#b91d20"></i>Fully Booked</span>
+        </div>
+        <div class="cal-weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-note">
+          <strong>Note:</strong> This calendar shows sample availability only. Actual date availability is always confirmed personally by our makeup artist after reviewing your ceremony timings.
+        </div>
+      </div>
+
+      <!-- Booking form + steps -->
+      <div class="booking-side">
+        <form class="booking-form" id="bookingForm" novalidate>
+          <h3>Request Your Date</h3>
+          <div class="date-pick">
+            <span>Preferred Date:</span>
+            <span id="selectedDateText">Select a date on the calendar</span>
+          </div>
+          <input type="hidden" name="date" id="bDate" />
+          <div class="field">
+            <label for="bName">Your Name *</label>
+            <input id="bName" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="bPhone">Phone Number *</label>
+            <input id="bPhone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div class="field">
+            <label for="bEmail">Email Address *</label>
+            <input id="bEmail" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="bookingBtn" style="width:100%;">Book Now</button>
+          <div class="form-status" id="bookingStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="booking-steps">
+          <h3>How Booking Works</h3>
+          <ol>
+            <li>Choose your event date.</li>
+            <li>Select the service you need.</li>
+            <li>Share your event location and details.</li>
+            <li>We'll contact you to confirm availability.</li>
+            <li>Your booking will be confirmed after discussing the advance payment.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-head">
+      <p class="eyebrow">Our Gallery</p>
+      <h2 class="section-title">Looks We're Proud Of</h2>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="makeup">Bridal Makeup</button>
+      <button class="filter-btn" data-filter="engagement">Engagement</button>
+      <button class="filter-btn" data-filter="reception">Reception</button>
+      <button class="filter-btn" data-filter="hair">Hairstyles</button>
+      <button class="filter-btn" data-filter="saree">Saree Draping</button>
+      <button class="filter-btn" data-filter="mehendi">Mehendi</button>
+      <button class="filter-btn" data-filter="flowers">Flowers</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <button class="tile" data-cat="makeup"><div class="tile-img g1"></div><div class="tile-info"><small>Bridal Makeup</small><strong>Muhurtham Bridal Glow</strong></div></button>
+      <button class="tile" data-cat="engagement"><div class="tile-img g2"></div><div class="tile-info"><small>Engagement Makeup</small><strong>Pastel Silk &amp; Soft Waves</strong></div></button>
+      <button class="tile" data-cat="reception"><div class="tile-img g3"></div><div class="tile-info"><small>Reception Looks</small><strong>Champagne Evening Glam</strong></div></button>
+      <button class="tile" data-cat="hair"><div class="tile-img g4"></div><div class="tile-info"><small>Traditional Hairstyles</small><strong>Bridal Jadai &amp; Jasmine</strong></div></button>
+      <button class="tile" data-cat="saree"><div class="tile-img g5"></div><div class="tile-info"><small>Saree Draping</small><strong>Kanjeevaram Silk Finish</strong></div></button>
+      <button class="tile" data-cat="mehendi"><div class="tile-img g6"></div><div class="tile-info"><small>Mehendi Designs</small><strong>Traditional Bridal Henna</strong></div></button>
+      <button class="tile" data-cat="flowers"><div class="tile-img g7"></div><div class="tile-info"><small>Flower Decorations</small><strong>Fresh Floral Hair Veni</strong></div></button>
+      <button class="tile" data-cat="makeup"><div class="tile-img g8"></div><div class="tile-info"><small>Bridal Makeup</small><strong>Classic Madurai Bride</strong></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-head">
+      <p class="eyebrow">Client Stories</p>
+      <h2 class="section-title">Loved by Brides Across Madurai</h2>
+      <p>Hear from the brides and families who trusted us with their most special days.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"I absolutely loved my bridal makeup! Everything was done so beautifully, and I felt very comfortable throughout the process. Thank you for making my big day even more special!"</blockquote>
+        <div class="review-author"><strong>Priya Sundaram</strong><span>Muhurtham Bride • Madurai</span></div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"The makeup was so natural and elegant. My hairstyle and saree draping were perfect too. I received so many compliments. Highly recommended!"</blockquote>
+        <div class="review-author"><strong>Kavya Ramesh</strong><span>Reception &amp; Saree Draping</span></div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"Very friendly service and beautiful work. The mehendi design and flower decoration were exactly what I wanted. Definitely booking again!"</blockquote>
+        <div class="review-author"><strong>Divya Karthik</strong><span>Mehendi &amp; Floral Styling</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="faq-wrap">
+    <div class="faq-head">
+      <p class="eyebrow">Helpful Answers</p>
+      <h2 class="section-title">Everything You Might Want<br />to Know Before Booking.</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">1. How early should I book my bridal makeup?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">We recommend booking at least 1–2 months in advance, especially during busy wedding seasons. Early booking helps us plan everything without any last-minute rush.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">2. Do you provide makeup for engagements and receptions?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Yes. Please send us your event details using the enquiry form and we will get back to you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">3. Can I book only saree draping or hairstyling?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Please contact us on WhatsApp to check which services can be booked separately.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">4. Do you provide home services?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Please contact us on WhatsApp to confirm the location details for your event.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">5. Do you offer bridal makeup packages?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Please contact us on WhatsApp for current package details.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">6. How can I confirm my booking?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Your booking is confirmed after we speak with you and discuss the advance payment.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">7. Can I reschedule my appointment?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Please contact us on WhatsApp as early as possible so we can help you find a new date.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">8. Do I need to bring my own saree and accessories?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Please contact us on WhatsApp to confirm what to bring for your service.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>Beauty by Passion</h2>
+        <p>Making every occasion beautiful with love, creativity, and care.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+          <a href="https://wa.me/" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6L3 21z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#booking">Booking</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h3>Contact Details</h3>
+        <div class="contact-list">
+          <span>Location: Madurai, Tamil Nadu.</span>
+          <span>Phone: +91 XXXXX XXXXX</span>
+          <span>Email: your email address</span>
+          <span>Instagram: @yourmakeupstudio</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Beauty by Passion. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/" class="whatsapp-float" aria-label="Chat on WhatsApp or send an enquiry">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6L3 21z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<script>
+/* ======================================================
+   CONFIG — Apps Script Web App URL (deployed)
+   ====================================================== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwubkyae0nu0PIMpF8pT9yPVrB4lAUcCa8ttdqio4hT2IS7jP8gBmtb3a1-ouJxm40FrQ/exec";
+
+/* ---------- Mobile menu ---------- */
+const nav = document.getElementById("mainNav");
+document.getElementById("menuToggle").addEventListener("click", () => nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll(".faq-item").forEach(item => {
+  item.querySelector(".faq-q").addEventListener("click", () => {
+    const isOpen = item.classList.toggle("open");
+    item.querySelector(".faq-q").setAttribute("aria-expanded", String(isOpen));
+  });
+});
+
+/* ---------- Gallery filters ---------- */
+document.querySelectorAll("#filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    document.querySelectorAll("#galleryGrid .tile").forEach(tile => {
+      tile.classList.toggle("hidden", f !== "all" && tile.dataset.cat !== f);
+    });
+  });
+});
+
+/* ---------- Availability calendar (January 2027, from the design) ---------- */
+const AVAILABILITY = {
+  available: [1,2,4,6,7,8,9,11,13,14,16,17,19,20,21,23,24,26,27,29,30,31],
+  reserved:  [5,12,18,25],
+  booked:    [3,10,15,22,28]
+};
+const MONTH_LABEL = "January 2027";
+const FIRST_WEEKDAY = 5; // 1 Jan 2027 is a Friday (Sunday = 0)
+const DAYS_IN_MONTH = 31;
+let selectedDay = null;
+
+function renderCalendar() {
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = "";
+  for (let i = 0; i < FIRST_WEEKDAY; i++) {
+    const blank = document.createElement("div");
+    blank.className = "day empty";
+    grid.appendChild(blank);
+  }
+  for (let d = 1; d <= DAYS_IN_MONTH; d++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = d;
+    let status = "available";
+    if (AVAILABILITY.reserved.includes(d)) status = "reserved";
+    if (AVAILABILITY.booked.includes(d)) status = "booked";
+    btn.className = "day " + status + (selectedDay === d ? " selected" : "");
+    btn.disabled = status === "booked";
+    btn.setAttribute("aria-label", `${d} January 2027 (${status})`);
+    btn.addEventListener("click", () => selectDay(d));
+    grid.appendChild(btn);
+  }
+}
+
+function selectDay(d) {
+  selectedDay = d;
+  const iso = `2027-01-${String(d).padStart(2, "0")}`;
+  document.getElementById("bDate").value = iso;
+  document.getElementById("selectedDateText").textContent = `${d} January 2027`;
+  renderCalendar();
+}
+
+document.getElementById("calTitle").textContent = MONTH_LABEL;
+// Prev/next arrows are visual only: the design shows January 2027 availability.
+renderCalendar();
+
+/* ======================================================
+   FORM SUBMISSION (Google Apps Script)
+   Rules: GET request, no-cors, no JSON body, no Content-Type header.
+   The response is opaque, so success means the request was sent.
+   ====================================================== */
+function sendToSheet(data, { btn, statusEl, onSuccess }) {
+  const url = SCRIPT_URL + "?" + new URLSearchParams({
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    date: data.date
+  });
+
+  btn.disabled = true;
+  const originalText = btn.textContent;
+  btn.textContent = "Sending...";
+
+  function showSuccess() {
+    statusEl.className = "form-status ok";
+    statusEl.textContent = "Thank you! Your enquiry has been sent. We'll contact you soon.";
+    btn.disabled = false;
+    btn.textContent = originalText;
+    if (onSuccess) onSuccess();
+  }
+
+  function showError() {
+    statusEl.className = "form-status err";
+    statusEl.textContent = "Sorry, something went wrong. Please try again or message us on WhatsApp.";
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+
+  fetch(url, { method: "GET", mode: "no-cors" })
+    .then(() => showSuccess())
+    .catch(() => showError());
+}
+
+/* Enquiry form */
+const enquiryForm = document.getElementById("enquiryForm");
+enquiryForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!enquiryForm.reportValidity()) return;
+  const f = enquiryForm.elements;
+  sendToSheet(
+    { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), date: f.date.value },
+    {
+      btn: document.getElementById("enquiryBtn"),
+      statusEl: document.getElementById("enquiryStatus"),
+      onSuccess: () => enquiryForm.reset()
+    }
+  );
+});
+
+/* Booking form (same four fields; date comes from the calendar) */
+const bookingForm = document.getElementById("bookingForm");
+bookingForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = bookingForm.elements;
+  if (!f.date.value) {
+    const s = document.getElementById("bookingStatus");
+    s.className = "form-status err";
+    s.textContent = "Please select a date on the calendar.";
+    return;
+  }
+  if (!bookingForm.reportValidity()) return;
+  sendToSheet(
+    { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), date: f.date.value },
+    {
+      btn: document.getElementById("bookingBtn"),
+      statusEl: document.getElementById("bookingStatus"),
+      onSuccess: () => {
+        bookingForm.reset();
+        selectedDay = null;
+        document.getElementById("selectedDateText").textContent = "Select a date on the calendar";
+        renderCalendar();
+      }
+    }
+  );
+});
+</script>
+</body>
+</html>
